@@ -57,26 +57,84 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">Your everyday, beautifully curated</p>
-          <h1>Soft luxuries for your <em>romantic side.</em></h1>
-          <p>Discover considered pieces for your home, your style and all the little moments in between.</p>
-          <div class="button-row">
-            <a class="button button-primary" href="products.html">Shop the collection</a>
-            <a class="button button-secondary" href="about.html">Our story</a>
+    <section class="hero" data-hero-slider aria-label="Featured collections" aria-roledescription="carousel">
+      <div class="hero-viewport">
+        <div class="hero-track" data-hero-track>
+          <div class="container hero-inner hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <div class="hero-copy">
+              <p class="eyebrow">Your everyday, beautifully curated</p>
+              <h1>Soft luxuries for your <em>romantic side.</em></h1>
+              <p>Discover considered pieces for your home, your style and all the little moments in between.</p>
+              <div class="button-row">
+                <a class="button button-primary" href="products.html">Shop the collection</a>
+                <a class="button button-secondary" href="about.html">Our story</a>
+              </div>
+              <div class="hero-footnote">Thoughtful details. A softer kind of luxury.</div>
+            </div>
+            <div class="hero-visual">
+              <img class="hero-image" src="images/hero-bloom.jpg" alt="Woman wearing an elegant blush pink dress"
+                fetchpriority="high">
+              <div class="hero-note">
+                <span>The Blush Edit</span>
+                <strong>Little things, beautifully kept.</strong>
+              </div>
+            </div>
           </div>
-          <div class="hero-footnote">Thoughtful details. A softer kind of luxury.</div>
-        </div>
-        <div class="hero-visual">
-          <img class="hero-image" src="images/hero-bloom.jpg" alt="Woman wearing an elegant blush pink dress"
-            fetchpriority="high">
-          <div class="hero-note">
-            <span>The Blush Edit</span>
-            <strong>Little things, beautifully kept.</strong>
+          <div class="container hero-inner hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"
+            aria-hidden="true" inert>
+            <div class="hero-copy">
+              <p class="eyebrow">A softer kind of home</p>
+              <h1>Make room for <em>little rituals.</em></h1>
+              <p>Bring a warm, thoughtful touch to your favourite corners with pieces made for slowing down.</p>
+              <div class="button-row">
+                <a class="button button-primary" href="products.html?category=home">Shop home decor</a>
+                <a class="button button-secondary" href="products.html">Explore all pieces</a>
+              </div>
+              <div class="hero-footnote">Small touches. A feeling that stays.</div>
+            </div>
+            <div class="hero-visual">
+              <img class="hero-image" src="images/category-home.jpg" alt="Blush candle surrounded by roses"
+                loading="lazy">
+              <div class="hero-note">
+                <span>For your home</span>
+                <strong>Make every day feel a little softer.</strong>
+              </div>
+            </div>
+          </div>
+          <div class="container hero-inner hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"
+            aria-hidden="true" inert>
+            <div class="hero-copy">
+              <p class="eyebrow">A little something lovely</p>
+              <h1>Details that feel <em>like you.</em></h1>
+              <p>Find the finishing touches that bring a little more joy to getting dressed and showing up.</p>
+              <div class="button-row">
+                <a class="button button-primary" href="products.html?category=jewelry">Shop jewelry</a>
+                <a class="button button-secondary" href="products.html?category=accessories">See accessories</a>
+              </div>
+              <div class="hero-footnote">Curated with care, chosen by you.</div>
+            </div>
+            <div class="hero-visual">
+              <img class="hero-image" src="images/category-jewelry.jpg" alt="Woman wearing statement gold earrings"
+                loading="lazy">
+              <div class="hero-note">
+                <span>Your finishing touch</span>
+                <strong>Everyday pieces, a little extraordinary.</strong>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+      <div class="hero-slider-controls" aria-label="Hero slide controls">
+        <button class="hero-slider-arrow" type="button" data-hero-prev aria-label="Previous slide">←</button>
+        <div class="hero-slider-dots">
+          <button class="hero-slider-dot is-active" type="button" data-hero-slide="0" aria-label="Show slide 1"
+            aria-current="true"></button>
+          <button class="hero-slider-dot" type="button" data-hero-slide="1" aria-label="Show slide 2"
+            aria-current="false"></button>
+          <button class="hero-slider-dot" type="button" data-hero-slide="2" aria-label="Show slide 3"
+            aria-current="false"></button>
+        </div>
+        <button class="hero-slider-arrow" type="button" data-hero-next aria-label="Next slide">→</button>
       </div>
     </section>
 
@@ -216,7 +274,7 @@
           <h3>Say hello</h3><a href="tel:+2348101147761">+234 810 114 7761</a><a href="https://wa.me/2348101147761"
             target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <p>Address: add your shop address</p><a href="https://www.tiktok.com/" target="_blank"
-            rel="noopener noreferrer">TikTok · @good</a><a href="https://www.instagram.com/" target="_blank"
+            rel="noopener noreferrer">TikTok · @your.fav.store1</a><a href="https://www.instagram.com/" target="_blank"
             rel="noopener noreferrer">Instagram · @good</a>
         </div>
       </div>

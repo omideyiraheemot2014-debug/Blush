@@ -394,6 +394,79 @@
     });
   }
 
+  function initHeroSlider() {
+    const slider = document.querySelector("[data-hero-slider]");
+    if (!slider) return;
+
+    const track = slider.querySelector("[data-hero-track]");
+    const slides = Array.from(slider.querySelectorAll(".hero-slide"));
+    const dots = Array.from(slider.querySelectorAll("[data-hero-slide]"));
+    const previousButton = slider.querySelector("[data-hero-prev]");
+    const nextButton = slider.querySelector("[data-hero-next]");
+    if (!track || slides.length < 2 || dots.length !== slides.length) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeIndex = 0;
+    let autoplayTimer;
+
+    function showSlide(index) {
+      activeIndex = (index + slides.length) % slides.length;
+      track.style.transform = "translateX(-" + (activeIndex * 100) + "%)";
+      slides.forEach(function (slide, slideIndex) {
+        const inactive = slideIndex !== activeIndex;
+        slide.setAttribute("aria-hidden", inactive ? "true" : "false");
+        slide.inert = inactive;
+      });
+      dots.forEach(function (dot, dotIndex) {
+        const active = dotIndex === activeIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-current", active ? "true" : "false");
+      });
+    }
+
+    function stopAutoplay() {
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = undefined;
+    }
+
+    function startAutoplay() {
+      if (reducedMotion || document.hidden || autoplayTimer) return;
+      autoplayTimer = window.setInterval(function () {
+        showSlide(activeIndex + 1);
+      }, 6000);
+    }
+
+    if (previousButton) {
+      previousButton.addEventListener("click", function () {
+        showSlide(activeIndex - 1);
+      });
+    }
+    if (nextButton) {
+      nextButton.addEventListener("click", function () {
+        showSlide(activeIndex + 1);
+      });
+    }
+    dots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        showSlide(Number(dot.dataset.heroSlide));
+      });
+    });
+
+    slider.addEventListener("mouseenter", stopAutoplay);
+    slider.addEventListener("mouseleave", startAutoplay);
+    slider.addEventListener("focusin", stopAutoplay);
+    slider.addEventListener("focusout", function (event) {
+      if (!slider.contains(event.relatedTarget)) startAutoplay();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopAutoplay();
+      else startAutoplay();
+    });
+
+    showSlide(0);
+    startAutoplay();
+  }
+
   function initContactForm() {
     const form = document.getElementById("whatsapp-contact-form");
     if (!form) return;
@@ -413,6 +486,7 @@
     ensureBagUi();
     renderBag();
     initNavigation();
+    initHeroSlider();
     initFilters();
     initContactForm();
 

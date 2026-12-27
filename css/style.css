@@ -323,16 +323,77 @@ h4 {
 }
 
 .hero {
+  position: relative;
   background: var(--cream);
+}
+
+.hero-viewport {
+  overflow: hidden;
+}
+
+.hero-track {
+  display: flex;
+  align-items: stretch;
+  transition: transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .hero-inner {
   display: grid;
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: none;
   min-height: 650px;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 64px;
-  padding-block: 56px;
+  margin: 0;
+  padding: 56px max(24px, calc((100% - 1180px) / 2));
+}
+
+.hero-slider-controls {
+  position: absolute;
+  z-index: 2;
+  right: max(24px, calc((100% - 1180px) / 2));
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-slider-arrow,
+.hero-slider-dot {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold-light);
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.hero-slider-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 17px;
+}
+
+.hero-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-slider-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--gold-light);
+}
+
+.hero-slider-dot.is-active {
+  width: 22px;
+  border-radius: 6px;
+  background: var(--rose);
 }
 
 .hero-copy {
@@ -1273,7 +1334,8 @@ h4 {
     min-height: auto;
     grid-template-columns: 1fr 1fr;
     gap: 28px;
-    padding-block: 44px;
+    padding-block: 44px 70px;
+    padding-inline: max(18px, calc((100% - 1180px) / 2));
   }
 
   .hero h1 {
@@ -1405,7 +1467,7 @@ h4 {
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 36px;
-    padding-block: 46px 54px;
+    padding-block: 46px 70px;
   }
 
   .hero-copy {
@@ -1543,6 +1605,15 @@ h4 {
     font-size: 49px;
   }
 
+  .hero-inner {
+    padding-inline: 16px;
+  }
+
+  .hero-slider-controls {
+    right: 16px;
+    bottom: 14px;
+  }
+
   .hero-copy > p {
     font-size: 14px;
   }
@@ -1628,5 +1699,11 @@ h4 {
   .bag-item-image {
     width: 64px;
     height: 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-track {
+    transition: none;
   }
 }
